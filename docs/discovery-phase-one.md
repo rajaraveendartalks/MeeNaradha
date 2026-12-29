@@ -1,0 +1,13 @@
+# Mee Narada discovery phase one (review only)
+## Public features
+- Home discovery strip; /releases (India Monday–Sunday) with theatre/OTT/language/platform selection, /movies searchable directory and /box-office source-labelled collection records and related news. Existing /movie/[slug] includes published collection records when available.
+- Articles are still stored under the original editorial category. The box-office discovery feed includes clear collection headlines from published records, without relabelling the database. Empty automatic homepage sections are hidden publicly; the editor preview still shows their slots.
+- Unclassified videos may appear in a type filter only when their existing title (or explicit opening short-film description) identifies the format. Unclear uploads remain generic. Editors should confirm and assign the real content_type.
+- Homepage lead headline is placed below its thumbnail instead of over text-heavy artwork. NewsArticle JSON-LD, source display, article date, canonical/category/video metadata, regular and 48-hour news sitemaps, robots.txt. External video VideoObject uploadDate is intentionally not invented from site publish time.
+- No production row migration or category, poster, date, source or publication changes have been applied.
+## Verified preflight for production (29 December 2026)
+Public role can read published movies and OTT titles but legacy staff-role lookup prevents anonymous reads of box_office and ott_availability. No collection values published by this update.
+## Release gate
+- Use an isolated creator test DB for preflight; do not point a public preview to private production data or use service-role credentials. Run new migration and rollback-only fixture test on test DB before applying migration to production. Migration only adds anon published-parent policies and narrows the existing combined staff policies to authenticated; writes unchanged.
+- Run new discovery tests, existing homepage and article tests and both Next builds. Confirm production/public access after authorized release. Do not publish invented release dates or collection totals. Use the current published profiles and existing editorial tools to populate true movie/OTT rows.
+- Content curation backlog: classify published Nayanthara gallery from Movie Posters to Actresses after editor confirmation; assign MYSAA Teaser and Aadarsha Kutumbam to trailer/teaser, Bhale Koduku to short film based on existing metadata; review Thulabharam and Hello Madam before assigning type. Review box-office and celebrity classifications on actual records, or add cross-tagging deliberately. No automatic database edits here.

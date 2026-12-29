@@ -1,5 +1,6 @@
 import type {Article} from './db';
 import {defaultCategories,findCategory,categoryLabel,type ContentCategory} from './site-management';
+import {isBoxOfficeStory} from './discovery';
 
 export const homePresets=[['lead-headlines','Lead + Headlines'],['compact','Compact Rows'],['lead-cards','Lead + Cards'],['feature-rows','Feature + Compact Rows'],['review-showcase','Review Showcase'],['quick-reads','Quick Reads']] as const;
 export type HomePreset=typeof homePresets[number][0];
@@ -51,7 +52,7 @@ export function validateHomeSettings(settings:HomeSettings){
 }
 /** Curated lists never silently fill with stories the editor did not select. */
 export function sectionStories(section:HomeSection,news:HomeStory[],pinned:HomeStory[]=[],categories:ContentCategory[]=defaultCategories()):HomeStory[]{
- const matches=(story:HomeStory)=>story.status==='published'&&(section.id==='reviews'?story.content_kind==='review':story.content_kind!=='review'&&(section.id==='quick-reads'||matchesHomeCategory(story.category,section.id,categories)));
+ const matches=(story:HomeStory)=>story.status==='published'&&(section.id==='reviews'?story.content_kind==='review':story.content_kind!=='review'&&(section.id==='quick-reads'||matchesHomeCategory(story.category,section.id,categories)||(section.id==='box-office'&&section.selection!=='curated'&&isBoxOfficeStory(story))));
  const byId=new Map([...news,...pinned].filter(matches).map(story=>[story.id,story]));
  return section.selection==='curated'?(section.storyIds||[]).flatMap(id=>{const story=byId.get(id);return story?[story]:[]}).slice(0,section.limit):[...new Map(news.filter(matches).map(story=>[story.id,story])).values()].slice(0,section.limit);
 }
